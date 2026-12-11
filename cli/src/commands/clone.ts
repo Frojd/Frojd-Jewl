@@ -14,6 +14,11 @@ import {
 } from '../utils/config'
 import * as fs from "fs";
 
+// Helper function to convert PascalCase to camelCase
+const toCamelCase = (str: string): string => {
+  return str.charAt(0).toLowerCase() + str.slice(1);
+}
+
 export default class Clone extends Command {
   static args = {
     componentName: Args.string({ description: '(required) The name of the component in the Jewl Component Library', required: true}),
@@ -107,11 +112,6 @@ export default class Clone extends Command {
   }
 
   private searchReplaceFiles(componentPath: string, componentName: string, newName: string) {
-    // Helper function to convert PascalCase to camelCase
-    const toCamelCase = (str: string): string => {
-      return str.charAt(0).toLowerCase() + str.slice(1);
-    }
-
     const componentNameCamel = toCamelCase(componentName);
     const newNameCamel = toCamelCase(newName);
 
