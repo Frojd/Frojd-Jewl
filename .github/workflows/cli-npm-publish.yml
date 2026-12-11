@@ -49,4 +49,4 @@ jobs:
         with:
           name: cli-package
           path: package
-      - run: npm publish package/*.tgz
+      - run: npm publish ./package/*.tgz
